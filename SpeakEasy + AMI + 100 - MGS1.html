@@ -1,0 +1,209 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 800px;
+                 background-color: white;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "#9467bd", "font": {"color": "black"}, "id": 0, "label": "S100B", "module": 2, "originalColor": "#9467bd", "shape": "dot", "title": "Module: 2"}, {"color": "#8c564b", "font": {"color": "black"}, "id": 1, "label": "SYNC", "module": 3, "originalColor": "#8c564b", "shape": "dot", "title": "Module: 3"}, {"color": "#2ca02c", "font": {"color": "black"}, "id": 2, "label": "PSMB8-AS1", "module": 41, "originalColor": "#2ca02c", "shape": "dot", "title": "Module: 41"}, {"color": "#1f77b4", "font": {"color": "black"}, "id": 3, "label": "C1S", "module": 40, "originalColor": "#1f77b4", "shape": "dot", "title": "Module: 40"}, {"color": "#1f77b4", "font": {"color": "black"}, "id": 4, "label": "BTN3A3", "module": 0, "originalColor": "#1f77b4", "shape": "dot", "title": "Module: 0"}, {"color": "#bcbd22", "font": {"color": "black"}, "id": 5, "label": "HCP5", "module": 29, "originalColor": "#bcbd22", "shape": "dot", "title": "Module: 29"}, {"color": "#1f77b4", "font": {"color": "black"}, "id": 6, "label": "HLA-DMB", "module": 0, "originalColor": "#1f77b4", "shape": "dot", "title": "Module: 0"}, {"color": "#17becf", "font": {"color": "black"}, "id": 7, "label": "LCTL", "module": 4, "originalColor": "#17becf", "shape": "dot", "title": "Module: 4"}, {"color": "#1f77b4", "font": {"color": "black"}, "id": 8, "label": "C3", "module": 0, "originalColor": "#1f77b4", "shape": "dot", "title": "Module: 0"}, {"color": "#1f77b4", "font": {"color": "black"}, "id": 9, "label": "PTGS1", "module": 0, "originalColor": "#1f77b4", "shape": "dot", "title": "Module: 0"}, {"color": "#9467bd", "font": {"color": "black"}, "id": 10, "label": "HLA-DQA1", "module": 34, "originalColor": "#9467bd", "shape": "dot", "title": "Module: 34"}, {"color": "#bcbd22", "font": {"color": "black"}, "id": 11, "label": "MOXD1", "module": 5, "originalColor": "#bcbd22", "shape": "dot", "title": "Module: 5"}, {"color": "#1f77b4", "font": {"color": "black"}, "id": 12, "label": "F5", "module": 0, "originalColor": "#1f77b4", "shape": "dot", "title": "Module: 0"}, {"color": "#1f77b4", "font": {"color": "black"}, "id": 13, "label": "CFB", "module": 40, "originalColor": "#1f77b4", "shape": "dot", "title": "Module: 40"}, {"color": "#7f7f7f", "font": {"color": "black"}, "id": 14, "label": "C7", "module": 6, "originalColor": "#7f7f7f", "shape": "dot", "title": "Module: 6"}, {"color": "#1f77b4", "font": {"color": "black"}, "id": 15, "label": "CYP21A2", "module": 40, "originalColor": "#1f77b4", "shape": "dot", "title": "Module: 40"}, {"color": "#2ca02c", "font": {"color": "black"}, "id": 16, "label": "PSMB8", "module": 41, "originalColor": "#2ca02c", "shape": "dot", "title": "Module: 41"}, {"color": "#17becf", "font": {"color": "black"}, "id": 17, "label": "MR1", "module": 28, "originalColor": "#17becf", "shape": "dot", "title": "Module: 28"}, {"color": "#1f77b4", "font": {"color": "black"}, "id": 18, "label": "FGF1", "module": 32, "originalColor": "#1f77b4", "shape": "dot", "title": "Module: 32"}, {"color": "#ff7f0e", "font": {"color": "black"}, "id": 19, "label": "ANKRD35", "module": 7, "originalColor": "#ff7f0e", "shape": "dot", "title": "Module: 7"}, {"color": "#7f7f7f", "font": {"color": "black"}, "id": 20, "label": "B2M", "module": 30, "originalColor": "#7f7f7f", "shape": "dot", "title": "Module: 30"}, {"color": "#1f77b4", "font": {"color": "black"}, "id": 21, "label": "CXCL12", "module": 8, "originalColor": "#1f77b4", "shape": "dot", "title": "Module: 8"}, {"color": "#1f77b4", "font": {"color": "black"}, "id": 22, "label": "C1R", "module": 40, "originalColor": "#1f77b4", "shape": "dot", "title": "Module: 40"}, {"color": "#1f77b4", "font": {"color": "black"}, "id": 23, "label": "RARRES3", "module": 40, "originalColor": "#1f77b4", "shape": "dot", "title": "Module: 40"}, {"color": "#2ca02c", "font": {"color": "black"}, "id": 24, "label": "HLA-B", "module": 41, "originalColor": "#2ca02c", "shape": "dot", "title": "Module: 41"}, {"color": "#1f77b4", "font": {"color": "black"}, "id": 25, "label": "HLA-DMA", "module": 0, "originalColor": "#1f77b4", "shape": "dot", "title": "Module: 0"}, {"color": "#2ca02c", "font": {"color": "black"}, "id": 26, "label": "PTX3", "module": 9, "originalColor": "#2ca02c", "shape": "dot", "title": "Module: 9"}, {"color": "#9467bd", "font": {"color": "black"}, "id": 27, "label": "CCDC3", "module": 10, "originalColor": "#9467bd", "shape": "dot", "title": "Module: 10"}, {"color": "#1f77b4", "font": {"color": "black"}, "id": 28, "label": "HLA-DRA", "module": 0, "originalColor": "#1f77b4", "shape": "dot", "title": "Module: 0"}, {"color": "#1f77b4", "font": {"color": "black"}, "id": 29, "label": "HLA-DPA1", "module": 0, "originalColor": "#1f77b4", "shape": "dot", "title": "Module: 0"}, {"color": "#1f77b4", "font": {"color": "black"}, "id": 30, "label": "SERPING1", "module": 40, "originalColor": "#1f77b4", "shape": "dot", "title": "Module: 40"}, {"color": "#2ca02c", "font": {"color": "black"}, "id": 31, "label": "PSMB9", "module": 41, "originalColor": "#2ca02c", "shape": "dot", "title": "Module: 41"}, {"color": "#ff7f0e", "font": {"color": "black"}, "id": 32, "label": "ISLR", "module": 39, "originalColor": "#ff7f0e", "shape": "dot", "title": "Module: 39"}, {"color": "#1f77b4", "font": {"color": "black"}, "id": 33, "label": "PLCG2", "module": 0, "originalColor": "#1f77b4", "shape": "dot", "title": "Module: 0"}, {"color": "#8c564b", "font": {"color": "black"}, "id": 34, "label": "GYG2", "module": 11, "originalColor": "#8c564b", "shape": "dot", "title": "Module: 11"}, {"color": "#1f77b4", "font": {"color": "black"}, "id": 35, "label": "PODN", "module": 40, "originalColor": "#1f77b4", "shape": "dot", "title": "Module: 40"}, {"color": "#2ca02c", "font": {"color": "black"}, "id": 36, "label": "RNASET2", "module": 1, "originalColor": "#2ca02c", "shape": "dot", "title": "Module: 1"}, {"color": "#17becf", "font": {"color": "black"}, "id": 37, "label": "TIMP4", "module": 12, "originalColor": "#17becf", "shape": "dot", "title": "Module: 12"}, {"color": "#7f7f7f", "font": {"color": "black"}, "id": 38, "label": "PABPC1L", "module": 38, "originalColor": "#7f7f7f", "shape": "dot", "title": "Module: 38"}, {"color": "#ff7f0e", "font": {"color": "black"}, "id": 39, "label": "GDPD2", "module": 39, "originalColor": "#ff7f0e", "shape": "dot", "title": "Module: 39"}, {"color": "#bcbd22", "font": {"color": "black"}, "id": 40, "label": "BTBD19", "module": 13, "originalColor": "#bcbd22", "shape": "dot", "title": "Module: 13"}, {"color": "#7f7f7f", "font": {"color": "black"}, "id": 41, "label": "CTSZ", "module": 38, "originalColor": "#7f7f7f", "shape": "dot", "title": "Module: 38"}, {"color": "#1f77b4", "font": {"color": "black"}, "id": 42, "label": "P2RY6", "module": 40, "originalColor": "#1f77b4", "shape": "dot", "title": "Module: 40"}, {"color": "#2ca02c", "font": {"color": "black"}, "id": 43, "label": "GAB3", "module": 33, "originalColor": "#2ca02c", "shape": "dot", "title": "Module: 33"}, {"color": "#1f77b4", "font": {"color": "black"}, "id": 44, "label": "TNFRSF11B", "module": 40, "originalColor": "#1f77b4", "shape": "dot", "title": "Module: 40"}, {"color": "#ff7f0e", "font": {"color": "black"}, "id": 45, "label": "NNMT", "module": 31, "originalColor": "#ff7f0e", "shape": "dot", "title": "Module: 31"}, {"color": "#7f7f7f", "font": {"color": "black"}, "id": 46, "label": "VSTM4", "module": 14, "originalColor": "#7f7f7f", "shape": "dot", "title": "Module: 14"}, {"color": "#ff7f0e", "font": {"color": "black"}, "id": 47, "label": "FBLN5", "module": 31, "originalColor": "#ff7f0e", "shape": "dot", "title": "Module: 31"}, {"color": "#1f77b4", "font": {"color": "black"}, "id": 48, "label": "LIX1", "module": 32, "originalColor": "#1f77b4", "shape": "dot", "title": "Module: 32"}, {"color": "#ff7f0e", "font": {"color": "black"}, "id": 49, "label": "CYP4F12", "module": 15, "originalColor": "#ff7f0e", "shape": "dot", "title": "Module: 15"}, {"color": "#7f7f7f", "font": {"color": "black"}, "id": 50, "label": "TMEM98", "module": 38, "originalColor": "#7f7f7f", "shape": "dot", "title": "Module: 38"}, {"color": "#1f77b4", "font": {"color": "black"}, "id": 51, "label": "SERPINA5", "module": 0, "originalColor": "#1f77b4", "shape": "dot", "title": "Module: 0"}, {"color": "#1f77b4", "font": {"color": "black"}, "id": 52, "label": "ENPP7P11", "module": 16, "originalColor": "#1f77b4", "shape": "dot", "title": "Module: 16"}, {"color": "#2ca02c", "font": {"color": "black"}, "id": 53, "label": "IGFN1", "module": 17, "originalColor": "#2ca02c", "shape": "dot", "title": "Module: 17"}, {"color": "#7f7f7f", "font": {"color": "black"}, "id": 54, "label": "COPZ2", "module": 38, "originalColor": "#7f7f7f", "shape": "dot", "title": "Module: 38"}, {"color": "#8c564b", "font": {"color": "black"}, "id": 55, "label": "LST1", "module": 35, "originalColor": "#8c564b", "shape": "dot", "title": "Module: 35"}, {"color": "#ff7f0e", "font": {"color": "black"}, "id": 56, "label": "ACOX2", "module": 39, "originalColor": "#ff7f0e", "shape": "dot", "title": "Module: 39"}, {"color": "#9467bd", "font": {"color": "black"}, "id": 57, "label": "HFE", "module": 18, "originalColor": "#9467bd", "shape": "dot", "title": "Module: 18"}, {"color": "#bcbd22", "font": {"color": "black"}, "id": 58, "label": "SLC9A9", "module": 37, "originalColor": "#bcbd22", "shape": "dot", "title": "Module: 37"}, {"color": "#17becf", "font": {"color": "black"}, "id": 59, "label": "SLC47A2", "module": 36, "originalColor": "#17becf", "shape": "dot", "title": "Module: 36"}, {"color": "#8c564b", "font": {"color": "black"}, "id": 60, "label": "SCRG1", "module": 19, "originalColor": "#8c564b", "shape": "dot", "title": "Module: 19"}, {"color": "#17becf", "font": {"color": "black"}, "id": 61, "label": "LINC01411", "module": 20, "originalColor": "#17becf", "shape": "dot", "title": "Module: 20"}, {"color": "#bcbd22", "font": {"color": "black"}, "id": 62, "label": "CUBN", "module": 21, "originalColor": "#bcbd22", "shape": "dot", "title": "Module: 21"}, {"color": "#7f7f7f", "font": {"color": "black"}, "id": 63, "label": "ANO3", "module": 22, "originalColor": "#7f7f7f", "shape": "dot", "title": "Module: 22"}, {"color": "#ff7f0e", "font": {"color": "black"}, "id": 64, "label": "TMSB4X", "module": 23, "originalColor": "#ff7f0e", "shape": "dot", "title": "Module: 23"}, {"color": "#7f7f7f", "font": {"color": "black"}, "id": 65, "label": "APOBEC3C", "module": 38, "originalColor": "#7f7f7f", "shape": "dot", "title": "Module: 38"}, {"color": "#1f77b4", "font": {"color": "black"}, "id": 66, "label": "C1RL", "module": 40, "originalColor": "#1f77b4", "shape": "dot", "title": "Module: 40"}, {"color": "#1f77b4", "font": {"color": "black"}, "id": 67, "label": "IGFBP7", "module": 40, "originalColor": "#1f77b4", "shape": "dot", "title": "Module: 40"}, {"color": "#7f7f7f", "font": {"color": "black"}, "id": 68, "label": "RILPL2", "module": 38, "originalColor": "#7f7f7f", "shape": "dot", "title": "Module: 38"}, {"color": "#17becf", "font": {"color": "black"}, "id": 69, "label": "TRIM22", "module": 28, "originalColor": "#17becf", "shape": "dot", "title": "Module: 28"}, {"color": "#ff7f0e", "font": {"color": "black"}, "id": 70, "label": "DAAM2", "module": 39, "originalColor": "#ff7f0e", "shape": "dot", "title": "Module: 39"}, {"color": "#1f77b4", "font": {"color": "black"}, "id": 71, "label": "CYTH4", "module": 32, "originalColor": "#1f77b4", "shape": "dot", "title": "Module: 32"}, {"color": "#1f77b4", "font": {"color": "black"}, "id": 72, "label": "C2", "module": 0, "originalColor": "#1f77b4", "shape": "dot", "title": "Module: 0"}, {"color": "#7f7f7f", "font": {"color": "black"}, "id": 73, "label": "MAOB", "module": 30, "originalColor": "#7f7f7f", "shape": "dot", "title": "Module: 30"}, {"color": "#1f77b4", "font": {"color": "black"}, "id": 74, "label": "CCND1", "module": 24, "originalColor": "#1f77b4", "shape": "dot", "title": "Module: 24"}, {"color": "#2ca02c", "font": {"color": "black"}, "id": 75, "label": "POM121L9P", "module": 25, "originalColor": "#2ca02c", "shape": "dot", "title": "Module: 25"}, {"color": "#7f7f7f", "font": {"color": "black"}, "id": 76, "label": "DLGAP1-AS2", "module": 30, "originalColor": "#7f7f7f", "shape": "dot", "title": "Module: 30"}, {"color": "#bcbd22", "font": {"color": "black"}, "id": 77, "label": "GALNT15", "module": 37, "originalColor": "#bcbd22", "shape": "dot", "title": "Module: 37"}, {"color": "#1f77b4", "font": {"color": "black"}, "id": 78, "label": "PLEKHS1", "module": 40, "originalColor": "#1f77b4", "shape": "dot", "title": "Module: 40"}, {"color": "#9467bd", "font": {"color": "black"}, "id": 79, "label": "HLA-DOA", "module": 26, "originalColor": "#9467bd", "shape": "dot", "title": "Module: 26"}, {"color": "#8c564b", "font": {"color": "black"}, "id": 80, "label": "ARSD", "module": 27, "originalColor": "#8c564b", "shape": "dot", "title": "Module: 27"}]);
+                  edges = new vis.DataSet([{"from": 2, "title": "0.108", "to": 16, "value": 0.10765094453732975}, {"from": 2, "title": "0.100", "to": 20, "value": 0.09997384975895002}, {"from": 2, "title": "0.154", "to": 24, "value": 0.15385727304939212}, {"from": 2, "title": "0.112", "to": 35, "value": 0.11228896261134699}, {"from": 3, "title": "0.108", "to": 8, "value": 0.1081528275471174}, {"from": 3, "title": "0.187", "to": 13, "value": 0.18716322336083147}, {"from": 3, "title": "0.140", "to": 22, "value": 0.139630468052367}, {"from": 3, "title": "0.106", "to": 23, "value": 0.10639225769189574}, {"from": 3, "title": "0.113", "to": 30, "value": 0.11301030405581618}, {"from": 3, "title": "0.102", "to": 58, "value": 0.10174432961602506}, {"from": 4, "title": "0.103", "to": 6, "value": 0.1031541387508656}, {"from": 5, "title": "0.123", "to": 20, "value": 0.12305305404135058}, {"from": 5, "title": "0.100", "to": 42, "value": 0.10033452048118457}, {"from": 6, "title": "0.156", "to": 25, "value": 0.15562775290646721}, {"from": 6, "title": "0.163", "to": 28, "value": 0.16261637999447576}, {"from": 6, "title": "0.177", "to": 29, "value": 0.17684318499150092}, {"from": 6, "title": "0.106", "to": 30, "value": 0.10588046468025465}, {"from": 8, "title": "0.120", "to": 9, "value": 0.11973155276188197}, {"from": 8, "title": "0.113", "to": 12, "value": 0.11301030405581623}, {"from": 8, "title": "0.094", "to": 28, "value": 0.09416052717793712}, {"from": 8, "title": "0.113", "to": 30, "value": 0.11310359639610797}, {"from": 8, "title": "0.096", "to": 33, "value": 0.09593100703501216}, {"from": 8, "title": "0.113", "to": 35, "value": 0.11346426711834265}, {"from": 8, "title": "0.151", "to": 51, "value": 0.1505357717699235}, {"from": 8, "title": "0.115", "to": 59, "value": 0.11457123548006318}, {"from": 9, "title": "0.132", "to": 12, "value": 0.1324073363365136}, {"from": 9, "title": "0.101", "to": 23, "value": 0.10078848354371099}, {"from": 9, "title": "0.143", "to": 28, "value": 0.14331264005407018}, {"from": 9, "title": "0.134", "to": 29, "value": 0.1343190284811417}, {"from": 9, "title": "0.125", "to": 33, "value": 0.12482353389842556}, {"from": 9, "title": "0.123", "to": 51, "value": 0.12305305404135058}, {"from": 10, "title": "0.092", "to": 28, "value": 0.0923900473208619}, {"from": 10, "title": "0.095", "to": 41, "value": 0.09452119790017167}, {"from": 12, "title": "0.116", "to": 33, "value": 0.11634171533713829}, {"from": 12, "title": "0.128", "to": 51, "value": 0.12806165283945586}, {"from": 13, "title": "0.129", "to": 22, "value": 0.1285057059001288}, {"from": 13, "title": "0.093", "to": 25, "value": 0.09275071804309663}, {"from": 13, "title": "0.187", "to": 30, "value": 0.18665143034919038}, {"from": 13, "title": "0.096", "to": 44, "value": 0.09593100703501223}, {"from": 13, "title": "0.128", "to": 66, "value": 0.12791053055004942}, {"from": 15, "title": "0.129", "to": 22, "value": 0.12922704734459808}, {"from": 15, "title": "0.141", "to": 23, "value": 0.14058631412468106}, {"from": 15, "title": "0.108", "to": 24, "value": 0.10815282754711734}, {"from": 15, "title": "0.124", "to": 35, "value": 0.12413506620805444}, {"from": 15, "title": "0.122", "to": 42, "value": 0.1216432449065101}, {"from": 15, "title": "0.153", "to": 66, "value": 0.1526669223492332}, {"from": 15, "title": "0.122", "to": 71, "value": 0.12209720796903652}, {"from": 16, "title": "0.115", "to": 23, "value": 0.11493190620229775}, {"from": 16, "title": "0.132", "to": 24, "value": 0.13195337327398715}, {"from": 16, "title": "0.105", "to": 30, "value": 0.1046217778348207}, {"from": 16, "title": "0.120", "to": 31, "value": 0.11988267505128855}, {"from": 16, "title": "0.100", "to": 42, "value": 0.10042781282147643}, {"from": 17, "title": "0.095", "to": 69, "value": 0.09547704397248574}, {"from": 18, "title": "0.098", "to": 43, "value": 0.09806215761432188}, {"from": 18, "title": "0.109", "to": 48, "value": 0.10860679060964376}, {"from": 18, "title": "0.109", "to": 71, "value": 0.10896746133187844}, {"from": 20, "title": "0.096", "to": 23, "value": 0.09593100703501223}, {"from": 20, "title": "0.163", "to": 28, "value": 0.1629186245732887}, {"from": 20, "title": "0.104", "to": 33, "value": 0.10447065554541417}, {"from": 20, "title": "0.095", "to": 41, "value": 0.09547704397248574}, {"from": 20, "title": "0.102", "to": 73, "value": 0.10210500033825974}, {"from": 20, "title": "0.126", "to": 76, "value": 0.1262911729823807}, {"from": 22, "title": "0.187", "to": 23, "value": 0.1865581380088986}, {"from": 22, "title": "0.259", "to": 30, "value": 0.2585220767854895}, {"from": 22, "title": "0.143", "to": 35, "value": 0.14331264005407018}, {"from": 22, "title": "0.104", "to": 42, "value": 0.10447065554541422}, {"from": 22, "title": "0.140", "to": 59, "value": 0.139630468052367}, {"from": 22, "title": "0.220", "to": 66, "value": 0.21950341759810335}, {"from": 23, "title": "0.108", "to": 25, "value": 0.10765094453732969}, {"from": 23, "title": "0.097", "to": 31, "value": 0.09680347076888793}, {"from": 23, "title": "0.093", "to": 35, "value": 0.09275071804309663}, {"from": 23, "title": "0.115", "to": 41, "value": 0.11538586926482422}, {"from": 23, "title": "0.160", "to": 66, "value": 0.16048522941516605}, {"from": 23, "title": "0.096", "to": 67, "value": 0.09629167775724679}, {"from": 24, "title": "0.123", "to": 31, "value": 0.12305305404135046}, {"from": 24, "title": "0.102", "to": 51, "value": 0.10174432961602506}, {"from": 24, "title": "0.107", "to": 72, "value": 0.10719698147480328}, {"from": 25, "title": "0.101", "to": 28, "value": 0.10138365889379045}, {"from": 25, "title": "0.109", "to": 72, "value": 0.10932813205411306}, {"from": 28, "title": "0.200", "to": 29, "value": 0.1999223892739015}, {"from": 28, "title": "0.102", "to": 33, "value": 0.10210500033825969}, {"from": 29, "title": "0.127", "to": 33, "value": 0.12745656748752293}, {"from": 29, "title": "0.110", "to": 55, "value": 0.11037727046671886}, {"from": 30, "title": "0.115", "to": 32, "value": 0.1149319062022978}, {"from": 30, "title": "0.112", "to": 33, "value": 0.11169378726126755}, {"from": 30, "title": "0.095", "to": 35, "value": 0.09533583168493277}, {"from": 30, "title": "0.117", "to": 66, "value": 0.11655126376996638}, {"from": 31, "title": "0.100", "to": 65, "value": 0.10033452048118457}, {"from": 32, "title": "0.137", "to": 70, "value": 0.13690414212297788}, {"from": 35, "title": "0.100", "to": 36, "value": 0.10042781282147638}, {"from": 35, "title": "0.107", "to": 41, "value": 0.10660180612472389}, {"from": 35, "title": "0.111", "to": 42, "value": 0.11073794118895361}, {"from": 38, "title": "0.093", "to": 65, "value": 0.09275071804309663}, {"from": 39, "title": "0.093", "to": 42, "value": 0.093204681105623}, {"from": 39, "title": "0.100", "to": 56, "value": 0.10042781282147643}, {"from": 39, "title": "0.113", "to": 70, "value": 0.11310359639610804}, {"from": 41, "title": "0.109", "to": 42, "value": 0.10896746133187844}, {"from": 41, "title": "0.109", "to": 54, "value": 0.10932813205411313}, {"from": 41, "title": "0.117", "to": 56, "value": 0.1167023860593729}, {"from": 41, "title": "0.096", "to": 65, "value": 0.0959310070350121}, {"from": 41, "title": "0.100", "to": 68, "value": 0.10033452048118457}, {"from": 42, "title": "0.096", "to": 44, "value": 0.09593100703501216}, {"from": 42, "title": "0.121", "to": 47, "value": 0.12068739883419609}, {"from": 42, "title": "0.102", "to": 55, "value": 0.10174432961602506}, {"from": 42, "title": "0.095", "to": 66, "value": 0.09452119790017174}, {"from": 45, "title": "0.092", "to": 47, "value": 0.09239004732086202}, {"from": 50, "title": "0.100", "to": 54, "value": 0.09961317903671534}, {"from": 54, "title": "0.109", "to": 65, "value": 0.10896746133187844}, {"from": 58, "title": "0.132", "to": 77, "value": 0.13159270255175265}, {"from": 66, "title": "0.097", "to": 78, "value": 0.0966890226635539}, {"from": 67, "title": "0.114", "to": 78, "value": 0.11446026184064784}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": false
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": true,
+            "type": "dynamic"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "enabled": true,
+        "forceAtlas2Based": {
+            "avoidOverlap": 0,
+            "centralGravity": 0.01,
+            "damping": 0.4,
+            "gravitationalConstant": -50,
+            "springConstant": 0.08,
+            "springLength": 100
+        },
+        "solver": "forceAtlas2Based",
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    
+    <div style="position:absolute; top:10px; left:10px; z-index:1000;">
+        <button onclick="highlightHubs()"
+                style="padding:6px 10px; margin-right:4px; background:#ffd699; border-radius:6px; border:1px solid #444;">
+            Highlight Hubs
+        </button>
+        <button onclick="resetNodes()"
+                style="padding:6px 10px; background:#eeeeee; border-radius:6px; border:1px solid #444;">
+            Reset
+        </button>
+    </div>
+    <script>
+    function highlightHubs() {
+        var nodes = network.body.data.nodes.get();
+        var edges = network.body.data.edges.get();
+        var degrees = {};
+        edges.forEach(function(e){
+            degrees[e.from] = (degrees[e.from] || 0) + 1;
+            degrees[e.to]   = (degrees[e.to]   || 0) + 1;
+        });
+        var degArr = Object.values(degrees).sort(function(a,b){return a-b;});
+        if (degArr.length === 0) return;
+        var thresh = degArr[Math.floor(degArr.length * 0.9)];  // 90th percentile
+
+        var updates = nodes.map(function(n){
+            var d = degrees[n.id] || 0;
+            if (d >= thresh) {
+                // ONLY place where red is used
+                return {id: n.id, color: "red", size: 30};
+            } else {
+                return {id: n.id, opacity: 0.15, size: 10};
+            }
+        });
+        network.body.data.nodes.update(updates);
+    }
+
+    function resetNodes() {
+        var nodes = network.body.data.nodes.get();
+        var updates = nodes.map(function(n){
+            return {id: n.id, opacity: 1, size: 25, color: n.originalColor};
+        });
+        network.body.data.nodes.update(updates);
+    }
+    </script>
+    </body>
+    
+</html>
